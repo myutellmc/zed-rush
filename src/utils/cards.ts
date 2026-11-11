@@ -1,3 +1,5 @@
+// Generated from cards/Zed-Rush-Cards.xlsx by `pnpm cards`. Edit the spreadsheet, not this file.
+// Each card: the word to guess, then its buzz (forbidden) words.
 export const zambianCards: string[][] = [
   // ============= POP CULTURE & TRENDING =============
   ["TikTok Dance", "Video", "Viral", "Social Media", "Challenge"],

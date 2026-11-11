@@ -153,6 +153,7 @@ export default function Index() {
       // Whole deck used: reshuffle, but don't repeat the card on screen
       usedCardsRef.current = new Set();
       available = zambianCards.filter(c => c[0] !== exclude);
+      if (available.length === 0) available = zambianCards;
     }
     const card = available[Math.floor(Math.random() * available.length)];
     usedCardsRef.current.add(card[0]);
@@ -755,8 +756,9 @@ export default function Index() {
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-300">Describe without using these words:</p>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                {currentCard.slice(1).map((word, i) => (
-                  <span key={i} className="bg-red-600 text-white rounded-lg px-2 py-2.5 text-[15px] font-semibold text-center leading-tight break-words">
+                {currentCard.slice(1).map((word, i, buzz) => (
+                  // With an odd number of buzz words (5), the last one spans the full width
+                  <span key={i} className={`bg-red-600 text-white rounded-lg px-2 py-2.5 text-[15px] font-semibold text-center leading-tight break-words ${buzz.length % 2 === 1 && i === buzz.length - 1 ? 'col-span-2' : ''}`}>
                     {word}
                   </span>
                 ))}

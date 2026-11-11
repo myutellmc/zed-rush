@@ -45,10 +45,24 @@ pnpm dev
 pnpm build
 ```
 
+## Editing the cards
+
+The master copy of the deck is the spreadsheet `cards/Zed-Rush-Cards.xlsx`. Its *Read me* sheet has the buzz word rules.
+
+1. Edit cards in the **Cards** sheet: the word to guess and 4 or 5 buzz words. To take a card out, set its Status to *Removed*.
+2. Run `pnpm cards`. It rebuilds `src/utils/cards.ts` from the sheet and lists problems: errors that must be fixed, and warnings about weak buzz words.
+3. Commit both the spreadsheet and `src/utils/cards.ts`.
+
+`pnpm build` refuses to build if the sheet has errors or `cards.ts` doesn't match the sheet, so don't edit `cards.ts` by hand.
+
 ## Project Structure
 
 ```
 /
+├── cards/
+│   └── Zed-Rush-Cards.xlsx         # Master card deck (edit this)
+├── scripts/
+│   └── build-cards.mjs             # Turns the spreadsheet into src/utils/cards.ts
 ├── public/
 │   ├── zed-rush-logo.png           # App logo
 │   ├── manifest.json               # PWA manifest
@@ -62,7 +76,7 @@ pnpm build
 │   │   ├── Index.tsx               # Main game (all screens)
 │   │   └── Rules.tsx               # Full rules page
 │   └── utils/
-│       └── cards.ts                # 257-card word deck
+│       └── cards.ts                # Card deck, generated from the spreadsheet
 └── index.html
 ```
 
