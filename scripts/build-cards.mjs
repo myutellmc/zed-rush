@@ -61,8 +61,9 @@ function check(cards) {
   const where = (c) => `row ${c.row} (${c.word || "no word"})`;
   const live = cards.filter((c) => c.status === "Live");
 
+  // Proposed cards wait for review and stay out of the game, like Removed ones
   for (const c of cards) {
-    if (!["Live", "Removed"].includes(c.status)) errors.push(`${where(c)}: Status must be Live or Removed, not "${c.status}"`);
+    if (!["Live", "Removed", "Proposed"].includes(c.status)) errors.push(`${where(c)}: Status must be Live, Removed or Proposed, not "${c.status}"`);
   }
   const seen = new Map();
   for (const c of live) {
@@ -118,7 +119,9 @@ const generated = render(live);
 
 for (const w of warnings) console.log(`warning: ${w}`);
 for (const e of errors) console.log(`ERROR: ${e}`);
-console.log(`${live.length} live cards (${cards.length - live.length} removed); ${live.length - fourOnly} have 5 buzz words, ${fourOnly} still have 4.`);
+const proposed = cards.filter((c) => c.status === "Proposed").length;
+const removed = cards.filter((c) => c.status === "Removed").length;
+console.log(`${live.length} live cards (${removed} removed, ${proposed} proposed); ${live.length - fourOnly} have 5 buzz words, ${fourOnly} still have 4.`);
 
 if (errors.length) {
   console.log(`\n${errors.length} error(s) in ${path.relative(root, SHEET)}. Fix them in the spreadsheet and run \`pnpm cards\` again.`);
