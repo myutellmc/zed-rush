@@ -89,7 +89,23 @@ This app is packaged as a Trusted Web Activity (TWA) for Google Play using [PWAB
 
 ## Deployment
 
-Hosted on [Render](https://render.com) as a free static site, configured by `render.yaml`.
+### Cloudflare Pages (unlimited free traffic for static sites)
+
+Connect the GitHub repository in Cloudflare (**Workers & Pages → Create → Pages → Connect to Git**) with these settings:
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `npx pnpm@10.33.0 install --frozen-lockfile && npx pnpm@10.33.0 build` |
+| Build output directory | `dist` |
+| Environment variables | `SKIP_DEPENDENCY_INSTALL` = `1`, `NODE_VERSION` = `22` |
+
+`public/_headers` sets the caching rules. Pages serves `index.html` for routes like `/rules` automatically, because the build has no `404.html`. Every push to `main` redeploys.
+
+### Render
+
+Also hosted on [Render](https://render.com) as a free static site, configured by `render.yaml`.
 
 1. Push this repository to GitHub.
 2. In Render, choose **New → Blueprint** and select the repository. Render reads `render.yaml` and builds with `pnpm build`.
