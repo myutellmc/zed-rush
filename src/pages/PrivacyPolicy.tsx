@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
         </div>
 
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">
-          Effective date: 22 April 2026 &middot; Last updated: 31 October 2026
+          Effective date: 22 April 2026 &middot; Last updated: 7 December 2026
         </p>
 
         <div className="space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -46,8 +46,8 @@ export default function PrivacyPolicy() {
             <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">What the app stores</h2>
             <p>
               Everything the game needs stays on your device: the team and player names you type in, scores, a game
-              in progress (so you can resume it), your theme preference (light / dark), and cached app files for
-              offline play. None of it is sent to us or anyone else. Clearing the app&rsquo;s data or uninstalling the
+              in progress (so you can resume it), your theme preference (light / dark), whether sound is on, and
+              cached app files for offline play. None of it is sent to us or anyone else. Clearing the app&rsquo;s data or uninstalling the
               app deletes it.
             </p>
           </section>
@@ -55,9 +55,10 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Technical information</h2>
             <p>
-              Like any website, our hosting provider may automatically log your IP address and user-agent string for
-              a short period when your device downloads the app&rsquo;s files. We do not use this to identify or
-              profile you.
+              When your device loads the app, it downloads the app&rsquo;s files from our hosting provider and its
+              fonts from Google Fonts. Like any website, these services may automatically log your IP address and
+              user-agent string for a short period. We do not receive or use this information, and the app itself
+              sends nothing else.
             </p>
           </section>
 
@@ -65,7 +66,21 @@ export default function PrivacyPolicy() {
             <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Third parties</h2>
             <ul className="list-disc pl-6 space-y-1">
               <li>
-                <strong>Render</strong> &mdash; hosts our web app and may log basic request data.{" "}
+                <strong>Cloudflare</strong> &mdash; hosts our web app and may log basic request data.{" "}
+                <a className="text-blue-600 dark:text-blue-400 underline" href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
+                  Cloudflare privacy policy
+                </a>
+              </li>
+              <li>
+                <strong>Google Fonts</strong> &mdash; supplies the app&rsquo;s text fonts and may log basic request
+                data.{" "}
+                <a className="text-blue-600 dark:text-blue-400 underline" href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer">
+                  Google Fonts privacy information
+                </a>
+              </li>
+              <li>
+                <strong>Render</strong> &mdash; hosts a backup copy of the web app, which we plan to retire, and may
+                log basic request data.{" "}
                 <a className="text-blue-600 dark:text-blue-400 underline" href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">
                   Render privacy policy
                 </a>
